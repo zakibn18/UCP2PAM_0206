@@ -4,6 +4,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import com.example.ternakku.R
+import com.example.ternakku.modeldata.Pesan
+import com.example.ternakku.modeldata.toPesan
 import com.example.ternakku.repositori.RepositoryTernak
 import com.example.ternakku.repositori.TokenManager
 
@@ -11,7 +14,7 @@ data class UIStateLogin(
     val email: String = "",
     val password: String = "",
     val isLoading: Boolean = false,
-    val pesanError: String? = null
+    val pesanError: Pesan? = null
 )
 
 class LoginViewModel(
@@ -36,7 +39,7 @@ class LoginViewModel(
     suspend fun login(): Boolean {
         val state = uiStateLogin
         if (state.email.isBlank() || state.password.isBlank()) {
-            uiStateLogin = state.copy(pesanError = "Email dan password wajib diisi")
+            uiStateLogin = state.copy(pesanError = Pesan.Res(R.string.error_login_kosong))
             return false
         }
         uiStateLogin = state.copy(isLoading = true, pesanError = null)
@@ -48,7 +51,7 @@ class LoginViewModel(
                 true
             },
             onFailure = { e ->
-                uiStateLogin = uiStateLogin.copy(isLoading = false, pesanError = e.message)
+                uiStateLogin = uiStateLogin.copy(isLoading = false, pesanError = e.toPesan())
                 false
             }
         )

@@ -7,13 +7,15 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.ternakku.modeldata.Hewan
+import com.example.ternakku.modeldata.Pesan
+import com.example.ternakku.modeldata.toPesan
 import com.example.ternakku.repositori.RepositoryTernak
 import com.example.ternakku.uicontroller.route.DestinasiDetail
 import kotlinx.coroutines.launch
 
 sealed interface StatusUIDetail {
     data class Success(val hewan: Hewan) : StatusUIDetail
-    data class Error(val pesan: String) : StatusUIDetail
+    data class Error(val pesan: Pesan) : StatusUIDetail
     object Loading : StatusUIDetail
 }
 
@@ -30,7 +32,7 @@ class DetailViewModel(
     var statusUIDetail: StatusUIDetail by mutableStateOf(StatusUIDetail.Loading)
         private set
 
-    var pesanError by mutableStateOf<String?>(null)
+    var pesanError by mutableStateOf<Pesan?>(null)
         private set
 
     init {
@@ -42,7 +44,7 @@ class DetailViewModel(
             statusUIDetail = StatusUIDetail.Loading
             statusUIDetail = repositoryTernak.getSatuHewan(idHewan).fold(
                 onSuccess = { StatusUIDetail.Success(it) },
-                onFailure = { StatusUIDetail.Error(it.message ?: "Gagal memuat data") }
+                onFailure = { StatusUIDetail.Error(it.toPesan()) }
             )
         }
     }
@@ -51,7 +53,7 @@ class DetailViewModel(
     suspend fun hapusHewan(): Boolean {
         return repositoryTernak.hapusHewan(idHewan).fold(
             onSuccess = { pesanError = null; true },
-            onFailure = { pesanError = it.message; false }
+            onFailure = { pesanError = it.toPesan(); false }
         )
     }
 }

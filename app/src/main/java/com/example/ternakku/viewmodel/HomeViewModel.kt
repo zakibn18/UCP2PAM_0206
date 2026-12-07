@@ -6,13 +6,15 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.ternakku.modeldata.Hewan
+import com.example.ternakku.modeldata.Pesan
+import com.example.ternakku.modeldata.toPesan
 import com.example.ternakku.repositori.RepositoryTernak
 import com.example.ternakku.repositori.TokenManager
 import kotlinx.coroutines.launch
 
 sealed interface StatusUiHewan {
     data class Success(val hewan: List<Hewan> = listOf()) : StatusUiHewan
-    data class Error(val pesan: String) : StatusUiHewan
+    data class Error(val pesan: Pesan) : StatusUiHewan
     object Loading : StatusUiHewan
 }
 
@@ -36,7 +38,7 @@ class HomeViewModel(
             listHewan = StatusUiHewan.Loading
             listHewan = repositoryTernak.getHewan().fold(
                 onSuccess = { StatusUiHewan.Success(it) },
-                onFailure = { StatusUiHewan.Error(it.message ?: "Gagal memuat data") }
+                onFailure = { StatusUiHewan.Error(it.toPesan()) }
             )
         }
     }

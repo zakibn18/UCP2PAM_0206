@@ -2,6 +2,7 @@ package com.example.ternakku.repositori
 
 import com.example.ternakku.apiservice.ServiceApiTernak
 import com.example.ternakku.modeldata.*
+import com.example.ternakku.R
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
@@ -10,14 +11,14 @@ import retrofit2.Response
 import java.io.IOException
 
 // Ambil pesan error dari backend: { message } atau { errors: [{ msg }] }
-private fun <T> Response<T>.errorMessage(): String {
+private fun <T> Response<T>.errorPesan(): Pesan {
     return try {
         val json = Json.parseToJsonElement(errorBody()?.string() ?: "").jsonObject
-        json["message"]?.jsonPrimitive?.content
+        val teks = json["message"]?.jsonPrimitive?.content
             ?: json["errors"]?.jsonArray?.firstOrNull()?.jsonObject?.get("msg")?.jsonPrimitive?.content
-            ?: "Error ${code()}"
+        if (teks != null) Pesan.Teks(teks) else Pesan.Res(R.string.error_umum)
     } catch (e: Exception) {
-        "Error ${code()}"
+        Pesan.Res(R.string.error_umum)
     }
 }
 
@@ -27,11 +28,11 @@ private suspend fun <T> safeCall(call: suspend () -> Response<T>): Result<T> {
         val res = call()
         val body = res.body()
         if (res.isSuccessful && body != null) Result.success(body)
-        else Result.failure(Exception(res.errorMessage()))
+        else Result.failure(PesanException(res.errorPesan()))
     } catch (e: IOException) {
-        Result.failure(Exception("Tidak dapat terhubung ke server"))
+        Result.failure(PesanException(Pesan.Res(R.string.error_koneksi)))
     } catch (e: Exception) {
-        Result.failure(Exception(e.message ?: "Terjadi kesalahan"))
+        Result.failure(PesanException(Pesan.Res(R.string.error_umum)))
     }
 }
 

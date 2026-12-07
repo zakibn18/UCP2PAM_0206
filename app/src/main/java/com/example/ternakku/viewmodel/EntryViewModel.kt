@@ -7,6 +7,8 @@ import androidx.lifecycle.ViewModel
 import com.example.ternakku.modeldata.DetailHewan
 import com.example.ternakku.modeldata.UIStateHewan
 import com.example.ternakku.modeldata.toHewan
+import com.example.ternakku.modeldata.Pesan
+import com.example.ternakku.modeldata.toPesan
 import com.example.ternakku.repositori.RepositoryTernak
 
 class EntryViewModel(
@@ -16,7 +18,7 @@ class EntryViewModel(
     var uiStateHewan by mutableStateOf(UIStateHewan())
         private set
 
-    var pesanError by mutableStateOf<String?>(null)
+    var pesanError by mutableStateOf<Pesan?>(null)
         private set
 
     fun updateUiState(detailHewan: DetailHewan) {
@@ -33,7 +35,7 @@ class EntryViewModel(
 
         return repositoryTernak.postHewan(detail.toHewan()).fold(
             onSuccess = { pesanError = null; true },
-            onFailure = { pesanError = it.message; false }
+            onFailure = { pesanError = it.toPesan(); false }
         )
     }
 }

@@ -9,6 +9,8 @@ import androidx.lifecycle.viewModelScope
 import com.example.ternakku.modeldata.DetailHewan
 import com.example.ternakku.modeldata.UIStateHewan
 import com.example.ternakku.modeldata.toHewan
+import com.example.ternakku.modeldata.Pesan
+import com.example.ternakku.modeldata.toPesan
 import com.example.ternakku.modeldata.toUiStateHewan
 import com.example.ternakku.repositori.RepositoryTernak
 import com.example.ternakku.uicontroller.route.DestinasiEdit
@@ -22,7 +24,7 @@ class EditViewModel(
     var uiStateHewan by mutableStateOf(UIStateHewan())
         private set
 
-    var pesanError by mutableStateOf<String?>(null)
+    var pesanError by mutableStateOf<Pesan?>(null)
         private set
 
     private val idHewan: Int = checkNotNull(
@@ -34,7 +36,7 @@ class EditViewModel(
         viewModelScope.launch {
             repositoryTernak.getSatuHewan(idHewan).fold(
                 onSuccess = { uiStateHewan = it.toUiStateHewan(isEntryValid = true) },
-                onFailure = { pesanError = it.message }
+                onFailure = { pesanError = it.toPesan() }
             )
         }
     }
@@ -53,7 +55,7 @@ class EditViewModel(
 
         return repositoryTernak.editHewan(idHewan, detail.toHewan()).fold(
             onSuccess = { pesanError = null; true },
-            onFailure = { pesanError = it.message; false }
+            onFailure = { pesanError = it.toPesan(); false }
         )
     }
 }
