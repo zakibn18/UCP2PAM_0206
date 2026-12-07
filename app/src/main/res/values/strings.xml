@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">TernakKU</string>
+    <string name="login">Login</string>
+    <string name="daftar_hewan">Daftar Hewan</string>
+    <string name="entry_hewan">Tambah Hewan</string>
+    <string name="detail_hewan">Detail Hewan</string>
+    <string name="edit_hewan">Edit Hewan</string>
 </resources>
