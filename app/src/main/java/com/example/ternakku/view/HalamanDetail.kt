@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ternakku.R
 import com.example.ternakku.modeldata.Hewan
@@ -50,6 +51,11 @@ fun DetailHewanScreen(
     modifier: Modifier = Modifier,
     viewModel: DetailViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
+    LifecycleResumeEffect(Unit) {
+        viewModel.getSatuHewan()
+        onPauseOrDispose { }
+    }
+
     val coroutineScope = rememberCoroutineScope()
     val status = viewModel.statusUIDetail
 

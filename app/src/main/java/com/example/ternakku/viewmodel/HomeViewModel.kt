@@ -29,13 +29,10 @@ class HomeViewModel(
     var kataKunci by mutableStateOf("")
         private set
 
-    init {
-        loadHewan()
-    }
-
     fun loadHewan() {
         viewModelScope.launch {
-            listHewan = StatusUiHewan.Loading
+            // Loading hanya ditampilkan saat belum ada data, supaya refresh tidak berkedip
+            if (listHewan !is StatusUiHewan.Success) listHewan = StatusUiHewan.Loading
             listHewan = repositoryTernak.getHewan().fold(
                 onSuccess = { StatusUiHewan.Success(it) },
                 onFailure = { StatusUiHewan.Error(it.toPesan()) }

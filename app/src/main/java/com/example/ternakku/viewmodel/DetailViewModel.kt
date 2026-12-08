@@ -35,13 +35,9 @@ class DetailViewModel(
     var pesanError by mutableStateOf<Pesan?>(null)
         private set
 
-    init {
-        getSatuHewan()
-    }
-
     fun getSatuHewan() {
         viewModelScope.launch {
-            statusUIDetail = StatusUIDetail.Loading
+            if (statusUIDetail !is StatusUIDetail.Success) statusUIDetail = StatusUIDetail.Loading
             statusUIDetail = repositoryTernak.getSatuHewan(idHewan).fold(
                 onSuccess = { StatusUIDetail.Success(it) },
                 onFailure = { StatusUIDetail.Error(it.toPesan()) }
