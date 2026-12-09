@@ -1,5 +1,7 @@
 package com.example.ternakku.view
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.material.icons.Icons
@@ -29,9 +31,11 @@ import java.time.LocalDate
 import java.time.ZoneOffset
 
 // DatePicker bekerja dengan milidetik UTC, jadi konversinya juga memakai UTC
+@RequiresApi(Build.VERSION_CODES.O)
 private fun Long.toTanggalString(): String =
     Instant.ofEpochMilli(this).atZone(ZoneOffset.UTC).toLocalDate().toString() // YYYY-MM-DD
 
+@RequiresApi(Build.VERSION_CODES.O)
 private fun String.toMillisOrNull(): Long? = try {
     LocalDate.parse(this).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
 } catch (e: Exception) {
@@ -45,6 +49,7 @@ private val tanggalLahirBoleh = object : SelectableDates {
         utcTimeMillis <= System.currentTimeMillis() + 86_400_000L
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FieldTanggal(
