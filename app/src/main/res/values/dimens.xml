@@ -1,9 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="padding_small">8dp</dimen>
-    <dimen name="padding_medium">16dp</dimen>
-    <dimen name="padding_large">20dp</dimen>
-    <dimen name="padding_extra_large">32dp</dimen>
+    <!-- Skala spasi 4/8/12/16/24/32/48 -->
+    <dimen name="spasi_xs">4dp</dimen>
+    <dimen name="spasi_sm">8dp</dimen>
+    <dimen name="spasi_md">12dp</dimen>
+    <dimen name="spasi_lg">16dp</dimen>
+    <dimen name="spasi_xl">24dp</dimen>
+    <dimen name="spasi_2xl">32dp</dimen>
+    <dimen name="spasi_3xl">48dp</dimen>
+
+    <!-- Ikon -->
+    <dimen name="ikon_xs">14dp</dimen>
+    <dimen name="ikon_sm">18dp</dimen>
+    <dimen name="ikon_md">24dp</dimen>
+    <dimen name="ikon_lg">32dp</dimen>
+
+    <!-- Avatar / monogram -->
+    <dimen name="avatar_md">48dp</dimen>
+    <dimen name="avatar_lg">72dp</dimen>
+
+    <!-- Target sentuh minimal (48dp sesuai Material Design) -->
+    <dimen name="tinggi_target_min">48dp</dimen>
+    <dimen name="tinggi_tombol">52dp</dimen>
     <dimen name="ukuran_progress">20dp</dimen>
-    <dimen name="elevasi_kartu">2dp</dimen>
+    <dimen name="ketebalan_progress">2dp</dimen>
+
+    <!-- Jarak bawah daftar agar tidak tertutup FAB -->
+    <dimen name="ruang_bawah_fab">96dp</dimen>
+
+    <!-- Elevasi -->
+    <dimen name="elevasi_kartu">1dp</dimen>
+
+    <!-- Konten -->
+    <dimen name="lebar_maks_konten">720dp</dimen>
 </resources>

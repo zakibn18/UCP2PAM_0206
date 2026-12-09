@@ -29,6 +29,9 @@ class HomeViewModel(
     var kataKunci by mutableStateOf("")
         private set
 
+    // Nama pengguna yang tersimpan saat login, dipakai untuk sapaan di beranda
+    val username: String? = tokenManager.getUsername()
+
     fun loadHewan() {
         viewModelScope.launch {
             // Loading hanya ditampilkan saat belum ada data, supaya refresh tidak berkedip

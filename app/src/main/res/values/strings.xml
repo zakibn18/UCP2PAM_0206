@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">TernakKU</string>
     <string name="login">Login</string>
@@ -10,45 +11,71 @@
     <string name="error_umum">Terjadi kesalahan, silakan coba lagi</string>
     <string name="error_koneksi">Tidak dapat terhubung ke server</string>
     <string name="error_login_kosong">Email dan password wajib diisi</string>
+    <string name="error_muat_judul">Gagal memuat data</string>
 
     <!-- Umum -->
     <string name="back">Kembali</string>
     <string name="retry">Coba Lagi</string>
     <string name="loading">Memuat data…</string>
 
-    <!-- Login -->
-    <string name="login_subjudul">Silakan login untuk mengelola data ternak</string>
+    <!-- Branding / Login -->
+    <string name="login_subjudul">Masuk untuk mengelola data ternak Anda</string>
+    <string name="login_judul_form">Masuk ke akun</string>
     <string name="label_email">Email</string>
     <string name="label_password">Password</string>
-    <string name="btn_login">Login</string>
+    <string name="contoh_email">nama@email.com</string>
+    <string name="btn_login">Masuk</string>
+    <string name="tampilkan_password">Tampilkan password</string>
+    <string name="sembunyikan_password">Sembunyikan password</string>
+    <string name="login_bantuan">Gunakan akun yang sudah terdaftar di TernakKU.</string>
 
     <!-- Home -->
+    <string name="sapaan_pengguna">Halo, %1$s</string>
+    <string name="pengguna_default">Peternak</string>
+    <string name="home_judul_kartu">Kelola ternak Anda</string>
+    <string name="home_sub_judul">Semua data hewan dalam satu tempat</string>
+    <string name="statistik_total">Total</string>
+    <string name="statistik_tersedia">Tersedia</string>
+    <string name="statistik_terjual">Terjual</string>
     <string name="cari_hewan">Cari nama atau jenis hewan</string>
     <string name="hapus_pencarian">Hapus pencarian</string>
-    <string name="logout">Logout</string>
-    <string name="data_kosong">Belum ada data hewan. Tap + untuk menambah.</string>
+    <string name="logout">Keluar</string>
+    <string name="data_kosong">Belum ada data hewan</string>
+    <string name="data_kosong_sub">Tap tombol Tambah untuk mencatat hewan pertama Anda.</string>
     <string name="hasil_kosong">Hewan tidak ditemukan</string>
+    <string name="hasil_kosong_sub">Coba kata kunci lain atau hapus pencarian.</string>
+    <string name="tambah_hewan">Tambah</string>
+    <string name="jumlah_hewan">%1$d hewan</string>
     <string name="harga_format">Rp %1$s</string>
     <string name="status_tersedia">Tersedia</string>
     <string name="status_terjual">Terjual</string>
 
     <!-- Form -->
-    <string name="label_nama">Nama</string>
+    <string name="label_nama">Nama hewan</string>
     <string name="label_jenis">Jenis</string>
-    <string name="label_tanggal_lahir">Tanggal Lahir</string>
-    <string name="label_harga">Harga (Rp)</string>
-    <string name="label_status">Status</string>
-    <string name="wajib_diisi">Semua kolom wajib diisi</string>
+    <string name="label_tanggal_lahir">Tanggal lahir</string>
+    <string name="label_harga">Harga</string>
+    <string name="bagian_data_hewan">Data hewan</string>
+    <string name="bagian_data_hewan_sub">Lengkapi informasi dasar hewan ternak.</string>
+    <string name="bagian_status">Status</string>
+    <string name="wajib_diisi">Semua kolom wajib diisi.</string>
+    <string name="harga_bantuan">Masukkan angka tanpa titik atau koma.</string>
+    <string name="contoh_nama">Contoh: Sapi Limosin</string>
+    <string name="contoh_jenis">Contoh: Sapi</string>
+    <string name="contoh_harga">15000000</string>
     <string name="btn_simpan">Simpan</string>
+    <string name="btn_simpan_perubahan">Simpan Perubahan</string>
+    <string name="label_rupiah">Rp</string>
 
     <!-- Detail -->
+    <string name="bagian_informasi">Informasi hewan</string>
     <string name="btn_hapus">Hapus</string>
     <string name="btn_edit">Edit</string>
     <string name="dialog_hapus_judul">Hapus data?</string>
-    <string name="dialog_hapus_pesan">Data hewan ini akan dihapus permanen.</string>
-    <string name="ya">Ya</string>
-    <string name="tidak">Tidak</string>
-    <string name="tidak_ada_data">-</string>
+    <string name="dialog_hapus_pesan">Data hewan ini akan dihapus permanen dan tidak bisa dikembalikan.</string>
+    <string name="yakin_hapus">Ya, Hapus</string>
+    <string name="tidak_ada_data">Belum diisi</string>
+    <string name="label_id_hewan">ID hewan</string>
 
     <string name="petunjuk_tanggal">Ketuk untuk memilih tanggal</string>
     <string name="pilih_tanggal">Pilih tanggal</string>

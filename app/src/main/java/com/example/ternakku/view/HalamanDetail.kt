@@ -1,37 +1,49 @@
 package com.example.ternakku.view
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ternakku.R
@@ -58,9 +70,12 @@ fun DetailHewanScreen(
 
     val coroutineScope = rememberCoroutineScope()
     val status = viewModel.statusUIDetail
+    var konfirmasiHapus by rememberSaveable { mutableStateOf(false) }
+    var sedangHapus by remember { mutableStateOf(false) }
 
     Scaffold(
         modifier = modifier,
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TernakTopAppBar(
                 title = stringResource(DestinasiDetail.titleRes),
@@ -68,17 +83,58 @@ fun DetailHewanScreen(
                 navigateUp = navigateBack
             )
         },
-        floatingActionButton = {
+        bottomBar = {
             if (status is StatusUIDetail.Success) {
-                FloatingActionButton(
-                    onClick = { navigateToEditItem(status.hewan.id) },
-                    shape = MaterialTheme.shapes.medium,
-                    modifier = Modifier.padding(dimensionResource(R.dimen.padding_large))
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Edit,
-                        contentDescription = stringResource(R.string.btn_edit)
-                    )
+                BilahAksiBawah {
+                    OutlinedButton(
+                        onClick = { konfirmasiHapus = true },
+                        enabled = !sedangHapus,
+                        shape = MaterialTheme.shapes.small,
+                        border = BorderStroke(
+                            width = 1.dp,
+                            color = MaterialTheme.colorScheme.error.copy(alpha = 0.5f)
+                        ),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            contentColor = MaterialTheme.colorScheme.error
+                        ),
+                        contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.spasi_md)),
+                        modifier = Modifier
+                            .weight(0.42f)
+                            .height(dimensionResource(R.dimen.tinggi_tombol))
+                    ) {
+                        if (sedangHapus) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(dimensionResource(R.dimen.ukuran_progress)),
+                                strokeWidth = dimensionResource(R.dimen.ketebalan_progress),
+                                color = MaterialTheme.colorScheme.error
+                            )
+                        } else {
+                            Icon(
+                                imageVector = Icons.Default.Delete,
+                                contentDescription = null,
+                                modifier = Modifier.size(dimensionResource(R.dimen.ikon_sm))
+                            )
+                            Spacer(Modifier.width(dimensionResource(R.dimen.spasi_sm)))
+                            Text(stringResource(R.string.btn_hapus))
+                        }
+                    }
+
+                    Button(
+                        onClick = { navigateToEditItem(status.hewan.id) },
+                        enabled = !sedangHapus,
+                        shape = MaterialTheme.shapes.small,
+                        modifier = Modifier
+                            .weight(0.58f)
+                            .height(dimensionResource(R.dimen.tinggi_tombol))
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Edit,
+                                contentDescription = null,
+                                modifier = Modifier.size(dimensionResource(R.dimen.ikon_sm))
+                            )
+                            Spacer(Modifier.width(dimensionResource(R.dimen.spasi_sm)))
+                            Text(stringResource(R.string.btn_edit))
+                        }
                 }
             }
         }
@@ -86,16 +142,29 @@ fun DetailHewanScreen(
         BodyDetailHewan(
             statusUIDetail = status,
             pesanError = viewModel.pesanError,
-            onDelete = {
-                coroutineScope.launch {
-                    if (viewModel.hapusHewan()) navigateBack()
-                }
-            },
             retryAction = viewModel::getSatuHewan,
             modifier = Modifier
                 .padding(innerPadding)
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
+                .padding(dimensionResource(R.dimen.spasi_lg))
+        )
+    }
+
+    if (konfirmasiHapus) {
+        DialogKonfirmasiHapus(
+            onKonfirmasi = {
+                konfirmasiHapus = false
+                if (!sedangHapus) {
+                    coroutineScope.launch {
+                        sedangHapus = true
+                        val berhasil = viewModel.hapusHewan()
+                        sedangHapus = false
+                        if (berhasil) navigateBack()
+                    }
+                }
+            },
+            onBatal = { konfirmasiHapus = false }
         )
     }
 }
@@ -104,47 +173,45 @@ fun DetailHewanScreen(
 private fun BodyDetailHewan(
     statusUIDetail: StatusUIDetail,
     pesanError: Pesan?,
-    onDelete: () -> Unit,
     retryAction: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var konfirmasiHapus by rememberSaveable { mutableStateOf(false) }
-
     Column(
-        modifier = modifier.padding(dimensionResource(R.dimen.padding_medium)),
-        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium))
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spasi_lg))
     ) {
         when (statusUIDetail) {
-            is StatusUIDetail.Loading -> LoadingScreen(Modifier.fillMaxWidth())
+            is StatusUIDetail.Loading -> LoadingScreen(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = dimensionResource(R.dimen.spasi_3xl))
+            )
+
             is StatusUIDetail.Error -> ErrorScreen(
                 pesan = statusUIDetail.pesan.asString(),
                 retryAction = retryAction,
                 modifier = Modifier.fillMaxWidth()
             )
+
             is StatusUIDetail.Success -> {
                 DetailDataHewan(hewan = statusUIDetail.hewan, modifier = Modifier.fillMaxWidth())
 
-                pesanError?.let {
-                    Text(text = it.asString(), color = MaterialTheme.colorScheme.error)
-                }
-
-                OutlinedButton(
-                    onClick = { konfirmasiHapus = true },
-                    shape = MaterialTheme.shapes.small,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(stringResource(R.string.btn_hapus))
-                }
-
-                if (konfirmasiHapus) {
-                    DialogKonfirmasiHapus(
-                        onKonfirmasi = {
-                            konfirmasiHapus = false
-                            onDelete()
-                        },
-                        onBatal = { konfirmasiHapus = false }
+                KartuBagian {
+                    JudulBagian(teks = stringResource(R.string.bagian_informasi))
+                    Spacer(Modifier.height(dimensionResource(R.dimen.spasi_sm)))
+                    BarisDetailData(
+                        label = stringResource(R.string.label_tanggal_lahir),
+                        nilai = formatTanggalIndonesia(statusUIDetail.hewan.tanggalLahir)
+                            ?: stringResource(R.string.tidak_ada_data)
+                    )
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    BarisDetailData(
+                        label = stringResource(R.string.label_id_hewan),
+                        nilai = "#${statusUIDetail.hewan.id}"
                     )
                 }
+
+                pesanError?.let { PesanKesalahan(teks = it.asString()) }
             }
         }
     }
@@ -152,37 +219,76 @@ private fun BodyDetailHewan(
 
 @Composable
 fun DetailDataHewan(hewan: Hewan, modifier: Modifier = Modifier) {
-    Card(
+    Surface(
         modifier = modifier,
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-        )
+        shape = MaterialTheme.shapes.extraLarge,
+        color = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(dimensionResource(R.dimen.padding_medium)),
-            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium))
+            modifier = Modifier.padding(dimensionResource(R.dimen.spasi_xl)),
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spasi_lg))
         ) {
-            BarisDetailData(stringResource(R.string.label_nama), hewan.nama)
-            BarisDetailData(stringResource(R.string.label_jenis), hewan.jenis)
-            BarisDetailData(
-                stringResource(R.string.label_tanggal_lahir),
-                hewan.tanggalLahir ?: stringResource(R.string.tidak_ada_data)
-            )
-            BarisDetailData(stringResource(R.string.label_harga), formatRupiah(hewan.harga))
-            BarisDetailData(stringResource(R.string.label_status), statusLabel(hewan.status))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                AvatarInisial(
+                    nama = hewan.nama,
+                    ukuran = dimensionResource(R.dimen.avatar_lg)
+                )
+                Spacer(Modifier.width(dimensionResource(R.dimen.spasi_lg)))
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spasi_xs))
+                ) {
+                    Text(
+                        text = hewan.nama,
+                        style = MaterialTheme.typography.headlineSmall
+                    )
+                    Text(
+                        text = hewan.jenis,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f)
+                    )
+                }
+            }
+
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.label_harga),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f)
+                    )
+                    Text(
+                        text = formatRupiah(hewan.harga),
+                        style = MaterialTheme.typography.headlineMedium
+                    )
+                }
+                StatusBadge(status = hewan.status)
+            }
         }
     }
 }
 
 @Composable
 private fun BarisDetailData(label: String, nilai: String, modifier: Modifier = Modifier) {
-    Row(modifier = modifier.fillMaxWidth()) {
-        Text(text = label)
-        Spacer(modifier = Modifier.weight(1f))
-        Text(text = nilai, fontWeight = FontWeight.Bold)
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(vertical = dimensionResource(R.dimen.spasi_md)),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(1f)
+        )
+        Spacer(Modifier.width(dimensionResource(R.dimen.spasi_md)))
+        Text(
+            text = nilai,
+            style = MaterialTheme.typography.titleSmall,
+            textAlign = TextAlign.End
+        )
     }
 }
 
@@ -194,14 +300,44 @@ private fun DialogKonfirmasiHapus(
 ) {
     AlertDialog(
         onDismissRequest = onBatal,
-        title = { Text(stringResource(R.string.dialog_hapus_judul)) },
-        text = { Text(stringResource(R.string.dialog_hapus_pesan)) },
         modifier = modifier,
+        shape = MaterialTheme.shapes.extraLarge,
+        containerColor = MaterialTheme.colorScheme.surface,
+        icon = {
+            KotakIkon(
+                ikon = Icons.Default.Warning,
+                warnaKontainer = MaterialTheme.colorScheme.errorContainer,
+                warnaIsi = MaterialTheme.colorScheme.onErrorContainer,
+                ukuran = 48.dp
+            )
+        },
+        title = {
+            Text(
+                text = stringResource(R.string.dialog_hapus_judul),
+                style = MaterialTheme.typography.titleLarge
+            )
+        },
+        text = {
+            Text(
+                text = stringResource(R.string.dialog_hapus_pesan),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        },
         dismissButton = {
-            TextButton(onClick = onBatal) { Text(stringResource(R.string.tidak)) }
+            TextButton(onClick = onBatal) {
+                Text(stringResource(R.string.btn_batal))
+            }
         },
         confirmButton = {
-            TextButton(onClick = onKonfirmasi) { Text(stringResource(R.string.ya)) }
+            TextButton(
+                onClick = onKonfirmasi,
+                colors = ButtonDefaults.textButtonColors(
+                    contentColor = MaterialTheme.colorScheme.error
+                )
+            ) {
+                Text(stringResource(R.string.yakin_hapus))
+            }
         }
     )
 }

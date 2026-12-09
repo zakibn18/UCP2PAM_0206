@@ -8,6 +8,7 @@ import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
@@ -63,11 +64,12 @@ fun FieldTanggal(
     }
 
     OutlinedTextField(
-        value = tanggal,
+        value = formatTanggalIndonesia(tanggal) ?: "",
         onValueChange = {},
         readOnly = true,
         enabled = enabled,
         singleLine = true,
+        shape = MaterialTheme.shapes.small,
         label = { Text(stringResource(R.string.label_tanggal_lahir)) },
         supportingText = { Text(stringResource(R.string.petunjuk_tanggal)) },
         trailingIcon = {
