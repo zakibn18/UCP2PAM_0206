@@ -35,7 +35,6 @@ import com.example.ternakku.modeldata.UIStateHewan
 import com.example.ternakku.uicontroller.route.DestinasiEntry
 import com.example.ternakku.viewmodel.EntryViewModel
 import com.example.ternakku.viewmodel.PenyediaViewModel
-import com.example.ternakku.viewmodel.isTanggalValid
 import kotlinx.coroutines.launch
 
 @RequiresApi(Build.VERSION_CODES.O)
@@ -141,15 +140,11 @@ fun FormHewan(
             enabled = enabled,
             singleLine = true
         )
-        OutlinedTextField(
-            value = detailHewan.tanggalLahir,
-            onValueChange = { onValueChange(detailHewan.copy(tanggalLahir = it.trim())) },
-            label = { Text(stringResource(R.string.label_tanggal_lahir)) },
-            supportingText = { Text(stringResource(R.string.petunjuk_tanggal)) },
-            isError = detailHewan.tanggalLahir.isNotEmpty() && !detailHewan.tanggalLahir.isTanggalValid(),
-            modifier = Modifier.fillMaxWidth(),
+        FieldTanggal(
+            tanggal = detailHewan.tanggalLahir,
+            onTanggalChange = { onValueChange(detailHewan.copy(tanggalLahir = it)) },
             enabled = enabled,
-            singleLine = true
+            modifier = Modifier.fillMaxWidth()
         )
         OutlinedTextField(
             value = detailHewan.harga,
